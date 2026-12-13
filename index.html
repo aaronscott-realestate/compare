@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://compare.1aaronscott.com/">
+<meta property="og:title" content="California to Tennessee Cost Calculator | Aaron Scott">
+<meta property="og:description" content="Every monthly bill side by side: housing, property tax, income tax, sales tax, groceries, gas, utilities, car and home insurance, health insurance.">
+<link rel="icon" href="seal.webp">
+<title>California to Tennessee Cost of Living Calculator | Aaron Scott</title>
+<meta name="claude:search" content="An interactive cost-of-living calculator that compares a California city with a Tennessee city line by line. Pick a county and city on each side, enter household details, and see mortgage or rent, property tax, income tax, sales tax, groceries, gas, utilities, car registration, car and home insurance, and health insurance, with a monthly total for each place. Styled as a paper ledger in navy and red.">
+<meta name="description" content="Compare every monthly bill side by side: housing, property tax, income tax, sales tax, groceries, gas, utilities, car registration, insurance and health insurance. Pick your California county and city and your Tennessee county and city.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;1,8..60,300;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#0B1A33;--navy:#12264A;--red:#B3202C;--red2:#E04A55;--steel:#5E6E86;--slate:#7D8CA3;--lt:#9FB0C8;--paper:#EEF1F4;--white:#fff;--line:#C9D1DC;--green:#1F6B4A}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{overflow-x:clip;background:var(--paper);color:var(--ink);font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.5}
+a{color:var(--ink)}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+.serif{font-family:"Source Serif 4",Georgia,serif}
+.label{font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-weight:300;color:var(--red);font-size:17px;line-height:1.3}
+.stripe{height:5px;border-top:2px solid var(--red);border-bottom:1px solid var(--red)}
+/* masthead */
+.mast{display:flex;justify-content:space-between;align-items:center;padding:18px 0 14px}
+.mast img{width:58px;height:58px;display:block}
+.mast .loc{text-align:right;font-size:12px;letter-spacing:.06em;color:var(--steel);line-height:1.55}
+.mast .loc b{color:var(--ink);font-weight:600}
+.hero{padding:26px 0 8px}
+.hero h1{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:clamp(30px,6.4vw,46px);line-height:1.08;letter-spacing:-.01em;margin:8px 0 16px}
+.story{font-family:"Source Serif 4",Georgia,serif;font-weight:500;font-size:19px;line-height:1.45;max-width:640px}
+.lede{color:var(--steel);margin-top:10px;max-width:640px;font-size:15px}
+section{padding:26px 0 6px}
+h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin-bottom:12px}
+/* place pickers */
+.places{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.place{background:var(--white);border:1px solid var(--ink);padding:16px}
+.place .tag{display:flex;align-items:baseline;gap:8px;margin-bottom:10px}
+.place .tag .badge{font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.place.b{border-top:4px solid var(--red)}
+.place.a{border-top:4px solid var(--navy)}
+.hz{margin-top:14px;padding:12px;border:2px solid var(--red);background:#FBF1F2}
+.hz.done{border:1px solid var(--line);background:var(--paper)}
+.hzq{font-weight:700;font-size:14px;margin-bottom:6px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.hz .req{font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-weight:300;color:var(--red);font-size:15px;white-space:nowrap}
+.hz.done .req{color:var(--green)}
+.hz .seg{background:#fff}
+.hz .hint a{color:var(--ink);font-weight:600}
+.verdict .warn{margin-top:14px}.warn{background:#FBF1F2;border-left:3px solid var(--red);padding:10px 12px;font-size:14px;margin-top:12px;color:var(--ink)}
+label.f{display:block;font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--steel);margin:10px 0 4px}
+select,input[type=number],input[type=text]{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:0;padding:10px 10px;appearance:none;-webkit-appearance:none}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:30px}
+select:focus,input:focus{outline:2px solid var(--navy);outline-offset:0;background:#fff}
+/* household */
+.house{background:var(--white);border:1px solid var(--line);padding:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 14px}
+.seg{display:flex;border:1px solid var(--ink);margin-top:4px}
+.seg button{flex:1;font:inherit;font-size:14px;font-weight:600;padding:9px 6px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.seg button.on{background:var(--ink);color:#fff}
+.chk{display:flex;gap:9px;align-items:flex-start;font-size:14px;margin-top:12px;color:var(--ink)}
+.chk input{width:18px;height:18px;margin-top:2px;accent-color:var(--ink);flex:none}
+.hint{font-size:12px;color:var(--steel);margin-top:4px}
+.ownonly,.rentonly{}
+details.tune{margin-top:14px;border-top:1px dotted var(--slate);padding-top:10px}
+details.tune summary{cursor:pointer;font-weight:600;font-size:14px;list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.tune summary::-webkit-details-marker{display:none}
+details.tune summary:after{content:"+";font-size:20px;font-weight:400}
+details.tune[open] summary:after{content:"–"}
+.tunegrid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:6px 10px;align-items:center;margin-top:10px;font-size:13px}
+.tunegrid .h{font-weight:700;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--steel)}
+.tunegrid input{padding:7px 8px;font-size:15px}
+.reset{font:inherit;font-size:13px;background:none;border:0;text-decoration:underline;color:var(--steel);cursor:pointer;margin-top:10px}
+/* ledger */
+.ledger{background:var(--white);border:1px solid var(--ink)}
+.lhead,.lrow{display:grid;grid-template-columns:minmax(0,1fr) 112px 112px;gap:8px;padding:11px 14px;align-items:baseline}
+.lhead{background:var(--ink);color:#fff;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;position:sticky;top:0;z-index:2}
+.lhead span:not(:first-child),.lrow .v{text-align:right}
+.lhead .nm{display:block;font-weight:500;letter-spacing:.02em;text-transform:none;color:var(--lt);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lrow{border-top:1px solid #E3E8EE}
+.lrow .item{font-weight:600;font-size:15px;position:relative}
+.lrow .item small{display:block;font-weight:400;font-size:12px;color:var(--steel);line-height:1.4;margin-top:2px}
+.lrow .v{font-variant-numeric:tabular-nums;font-weight:600;font-size:16px}
+.lrow .v.win{color:var(--green)}
+.lrow .v .d{display:block;font-size:11px;font-weight:500;color:var(--steel)}
+.lrow.zero .v{color:var(--slate);font-weight:500}
+.ltotal{display:grid;grid-template-columns:minmax(0,1fr) 112px 112px;gap:8px;padding:14px;border-top:2px solid var(--ink);background:var(--paper);align-items:baseline}
+.ltotal .item{font-weight:700;font-size:15px;letter-spacing:.04em;text-transform:uppercase}
+.ltotal .v{text-align:right;font-weight:700;font-size:18px;font-variant-numeric:tabular-nums}
+/* verdict */
+.verdict{background:var(--ink);color:#fff;padding:22px 18px 20px;margin-top:18px}
+.verdict .label{color:var(--red2)}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin:14px 0 16px}
+.vs .side .k{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--lt);font-weight:600}
+.vs .side .p{font-size:13px;color:var(--lt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vs .side .n{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:clamp(30px,7vw,44px);line-height:1.1;font-variant-numeric:tabular-nums}
+.vs .side .y{font-size:13px;color:var(--lt)}
+.bar{height:10px;background:#24385C;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--lt)}
+.vs .side.b .bar i{background:var(--red2)}
+.say{font-family:"Source Serif 4",Georgia,serif;font-size:22px;line-height:1.3;font-weight:500;border-top:1px solid #24385C;padding-top:14px}
+.say b{color:#fff;font-weight:700}
+.say .sub{display:block;font-family:"Public Sans",sans-serif;font-size:14px;color:var(--lt);margin-top:6px;font-weight:400}
+/* sneaky */
+.sneaky{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.sneaky .col{background:var(--white);border:1px solid var(--line);padding:14px 16px}
+.sneaky .col h3{font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+.led{display:flex;gap:6px;align-items:baseline;font-size:14px;padding:6px 0}
+.led .t{flex:none;max-width:68%}
+.led .dots{flex:1;border-bottom:1px dotted var(--slate);transform:translateY(-4px)}
+.led .amt{flex:none;font-weight:700;font-variant-numeric:tabular-nums}
+.led.note{display:block;font-size:12px;color:var(--steel);padding:0 0 6px}
+.onetime{margin-top:14px;background:var(--white);border:1px solid var(--line);padding:14px 16px}
+/* cta */
+.cta{border:1px solid var(--ink);background:var(--white);padding:20px 18px;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}
+.cta img{width:74px;height:74px}
+.cta .story{font-size:18px}
+.cta .act{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-block;padding:11px 16px;font-weight:700;font-size:14px;text-decoration:none;border:1px solid var(--ink)}
+.btn.solid{background:var(--ink);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink)}
+.ask{background:var(--white);border:1px solid var(--ink);border-top:4px solid var(--red);padding:20px 18px}
+.ask input[type=text],.ask input[type=tel],.ask input[type=email]{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:0;padding:10px}
+.ask .send{margin-top:14px;width:100%;font-size:16px;padding:14px;cursor:pointer;font-family:inherit}
+.ask .ok{color:var(--green);font-weight:600}.ask .err{color:var(--red);font-weight:600}
+.fine{font-size:12px;color:var(--steel);line-height:1.55}
+.fine p{margin-bottom:8px}
+.fine ul{padding-left:16px;margin-bottom:8px}
+.fine li{margin-bottom:4px}
+.fine a{color:var(--steel)}
+footer{text-align:center;padding:26px 18px 40px}
+footer .fseal{width:110px;height:110px;display:block;margin:0 auto 10px}
+footer .name{font-weight:700;font-size:16px}
+footer .brk{font-size:13px;color:var(--steel);margin-top:2px}
+footer .ct{font-size:14px;margin-top:8px}
+footer .ct a{text-decoration:none;font-weight:600}
+footer .wmk{display:block;width:150px;height:25px;background:#0B1A33;-webkit-mask:url(wm-white.webp) center/contain no-repeat;mask:url(wm-white.webp) center/contain no-repeat;margin:14px auto 8px}
+footer .wm{width:150px;display:block;margin:14px auto 8px}
+footer .lic{font-size:11px;color:var(--steel);letter-spacing:.04em}
+.mt{margin-top:14px}
+@media (max-width:640px){
+ .places{grid-template-columns:1fr}
+ .sneaky{grid-template-columns:1fr}
+ .lhead,.lrow,.ltotal{grid-template-columns:minmax(0,1fr) 92px 92px;padding:10px 12px;gap:6px}
+ .lrow .v{font-size:15px}
+ .tunegrid{grid-template-columns:1.1fr 1fr 1fr}
+ .grid3{grid-template-columns:1fr 1fr}
+ .cta{grid-template-columns:1fr}
+ .cta img{display:none}
+}
+@media (max-width:380px){
+ .lhead,.lrow,.ltotal{grid-template-columns:minmax(0,1fr) 80px 80px}
+ .lrow .v{font-size:14px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="mast">
+  <a href="https://1aaronscott.com" target="_blank" rel="noopener"><img id="sealImg" src="seal.webp" alt="Aaron Scott logo"></a>
+  <div class="loc"><b>Franklin · Nashville</b><br>Middle Tennessee &amp; California</div>
+ </div>
+ <div class="stripe"></div>
+
+ <header class="hero">
+  <div class="label">The cost calculator</div>
+  <h1>California to Tennessee, every bill side by side.</h1>
+  <p class="lede">Pick where you live now and where you're going. Every line below fills in on its own with current tax rates and costs for that city. Change any number to match your life. Nothing you type leaves your phone.</p>
+ </header>
+
+ <section>
+  <h2>Where you are, where you're going</h2>
+  <div class="places">
+   <div class="place a">
+    <div class="tag"><span class="badge">A · California</span></div>
+    <label class="f" for="aCounty">County</label>
+    <select id="aCounty"></select>
+    <label class="f" for="aCity">City</label>
+    <select id="aCity"></select>
+    <div class="hz ownonly" id="hzA">
+     <div class="hzq">Is the home in a fire hazard zone? <span class="req">Answer this</span></div>
+     <div class="seg" id="fire"><button data-v="none">No</button><button data-v="fire">Fire zone</button><button data-v="high">High fire zone</button></div>
+     <p class="hint">In fire zones, many insurers won't write new policies. Homes there often end up on the state's FAIR Plan plus a second policy, which costs thousands more a year. <a href="https://osfm.fire.ca.gov/fhsz" target="_blank" rel="noopener">Check an address on CAL FIRE's map</a></p>
+    </div>
+   </div>
+   <div class="place b">
+    <div class="tag"><span class="badge">B · Tennessee</span></div>
+    <label class="f" for="bCounty">County</label>
+    <select id="bCounty"></select>
+    <label class="f" for="bCity">City or district</label>
+    <select id="bCity"></select>
+    <div class="hz ownonly" id="hzB">
+     <div class="hzq">Is the home in a FEMA flood zone? <span class="req">Answer this</span></div>
+     <div class="seg" id="flood"><button data-v="none">No</button><button data-v="flood">Flood zone</button></div>
+     <p class="hint">Tennessee's big risks are tornadoes, hail and wind. Those are already priced into the regular Tennessee policy, which is why it starts higher. Flood isn't covered, and lenders require flood insurance in FEMA flood zones. <a href="https://msc.fema.gov/portal/search" target="_blank" rel="noopener">Check an address on FEMA's flood map</a></p>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section>
+  <h2>Your household</h2>
+  <div class="house">
+   <div class="grid2">
+    <div><label class="f" for="income">Household income (yearly)</label><input id="income" type="number" inputmode="numeric" value="200000" min="0" step="1000"></div>
+    <div><label class="f">Tax filing</label><div class="seg" id="filing"><button data-v="mfj" class="on">Married</button><button data-v="single">Single</button></div></div>
+    <div><label class="f" for="adults">Adults</label><input id="adults" type="number" inputmode="numeric" value="2" min="1" max="6"></div>
+    <div><label class="f" for="kids">Kids</label><input id="kids" type="number" inputmode="numeric" value="2" min="0" max="8"></div>
+   </div>
+   <label class="chk"><input type="checkbox" id="w2" checked><span>Most of our income is paycheck (W-2) wages <span class="hint" style="display:block">California takes a 1.3% disability payroll tax from wages, with no cap.</span></span></label>
+
+   <label class="f" style="margin-top:16px">Housing</label>
+   <div class="seg" id="mode"><button data-v="own" class="on">Buying a home</button><button data-v="rent">Renting</button></div>
+   <div class="grid3 ownonly">
+    <div><label class="f" for="down">Down payment %</label><input id="down" type="number" inputmode="decimal" value="20" min="0" max="100" step="1"></div>
+    <div><label class="f" for="rate">Mortgage rate %</label><input id="rate" type="number" inputmode="decimal" value="7.23" min="0" max="20" step="0.01"></div>
+    <div><label class="f" for="dwell">Rebuild coverage $</label><input id="dwell" type="number" inputmode="numeric" value="500000" min="0" step="10000"></div>
+   </div>
+   <div class="grid2 ownonly">
+    <div><label class="f" for="t_a_price">Home price · A (CA)</label><input id="t_a_price" type="number" inputmode="numeric" step="1000"></div>
+    <div><label class="f" for="t_b_price">Home price · B (TN)</label><input id="t_b_price" type="number" inputmode="numeric" step="1000"></div>
+   </div>
+   <p class="hint ownonly" id="priceSrc"></p>
+   <p class="hint ownonly">Type in the price of the home you're actually looking at. The rate is Freddie Mac's 30-year average from Dec. 10, 2026.</p>
+   <div class="grid2 rentonly" style="display:none">
+    <div><label class="f" for="t_a_rent">Monthly rent · A (CA)</label><input id="t_a_rent" type="number" inputmode="numeric" step="25"></div>
+    <div><label class="f" for="t_b_rent">Monthly rent · B (TN)</label><input id="t_b_rent" type="number" inputmode="numeric" step="25"></div>
+   </div>
+   <p class="hint rentonly" style="display:none">This uses HUD's 3-bedroom fair market rent for each area. Type in the rent you expect to pay.</p>
+
+   <label class="f" style="margin-top:16px">Cars</label>
+   <div class="grid2">
+    <div><label class="f" for="cars">How many cars</label><input id="cars" type="number" inputmode="numeric" value="2" min="0" max="6"></div>
+    <div><label class="f" for="carval">Value of each car $</label><input id="carval" type="number" inputmode="numeric" value="35000" min="0" step="1000"></div>
+    <div><label class="f" for="miles">Miles a month, each car</label><input id="miles" type="number" inputmode="numeric" value="1000" min="0" step="50"></div>
+    <div><label class="f" for="mpg">Miles per gallon</label><input id="mpg" type="number" inputmode="numeric" value="25" min="5" step="1"></div>
+   </div>
+
+   <label class="f" style="margin-top:16px">Spending and health coverage</label>
+   <div class="grid2">
+    <div><label class="f" for="spend">Monthly taxable shopping $</label><input id="spend" type="number" inputmode="numeric" value="1200" min="0" step="50"><p class="hint">Clothes, household goods, dining out. Groceries are counted on their own line.</p></div>
+    <div><label class="f">Health insurance from</label><div class="seg" id="health"><button data-v="market" class="on">Marketplace</button><button data-v="employer">Employer</button></div>
+     <div id="empwrap" style="display:none"><label class="f" for="emp">Your monthly premium $</label><input id="emp" type="number" inputmode="numeric" value="650" min="0" step="10"></div>
+    </div>
+   </div>
+   <label class="chk"><input type="checkbox" id="priv"><span>I'm a licensed professional who'd owe Tennessee's $400 professional privilege tax <span class="hint" style="display:block">This applies to certain licenses, such as attorneys and securities agents.</span></span></label>
+
+   <details class="tune" id="tune">
+    <summary>Fine-tune the numbers for each place</summary>
+    <div class="tunegrid" id="tunegrid"></div>
+    <button class="reset" id="resetBtn" type="button">Reset to the figures for these cities</button>
+   </details>
+  </div>
+ </section>
+
+ <section>
+  <h2>The monthly ledger</h2>
+  <div class="ledger">
+   <div class="lhead"><span>Each month</span><span>A · CA<em class="nm" id="hA"></em></span><span>B · TN<em class="nm" id="hB"></em></span></div>
+   <div id="rows"></div>
+   <div class="ltotal"><div class="item">Monthly total</div><div class="v" id="tA"></div><div class="v" id="tB"></div></div>
+  </div>
+
+  <div class="verdict">
+   <div class="label">A vs. B, the bottom line</div>
+   <div class="vs">
+    <div class="side a"><div class="k">A · California</div><div class="p" id="vpA"></div><div class="n" id="vnA"></div><div class="y" id="vyA"></div><div class="bar"><i id="vbA"></i></div></div>
+    <div class="side b"><div class="k">B · Tennessee</div><div class="p" id="vpB"></div><div class="n" id="vnB"></div><div class="y" id="vyB"></div><div class="bar"><i id="vbB"></i></div></div>
+   </div>
+   <p class="say" id="say"></p>
+   <div class="warn" id="hzWarn" style="display:none"></div>
+  </div>
+ </section>
+
+ <section>
+  <h2>The sneaky ones</h2>
+  <p class="fine" style="font-size:14px;margin-bottom:12px;color:var(--ink)">These are the taxes and fees that don't show up on a listing sheet. Both states have them. They're already counted in the ledger above. This is where they hide.</p>
+  <div class="sneaky">
+   <div class="col"><h3>California</h3><div id="snA"></div></div>
+   <div class="col"><h3>Tennessee</h3><div id="snB"></div></div>
+  </div>
+  <div class="onetime"><div class="label" style="margin-bottom:4px">One-time, at closing</div><div id="oneTime"></div></div>
+ </section>
+
+ <section id="ask">
+  <div class="ask">
+   <div class="label">Ask about a specific address</div>
+   <p class="story" style="margin-top:4px">Thinking about a particular house, in either state? Send me the address and I'll run the real numbers on it: taxes, insurance, the works.</p>
+   <form id="askForm" novalidate>
+    <label class="f" for="qAddr">Property address</label>
+    <input id="qAddr" type="text" autocomplete="street-address" placeholder="Street, city, state" required>
+    <label class="f">The house is in</label>
+    <div class="seg" id="qSide"><button type="button" data-v="Tennessee" class="on">Tennessee</button><button type="button" data-v="California">California</button></div>
+    <div class="grid2">
+     <div><label class="f" for="qName">Your name</label><input id="qName" type="text" autocomplete="name"></div>
+     <div><label class="f" for="qPhone">Phone</label><input id="qPhone" type="tel" inputmode="tel" autocomplete="tel"></div>
+    </div>
+    <label class="f" for="qEmail">Email</label>
+    <input id="qEmail" type="email" inputmode="email" autocomplete="email">
+    <label class="f" for="qNote">Anything I should know? (optional)</label>
+    <input id="qNote" type="text">
+    <input id="qHp" type="text" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+    <button class="btn solid send" type="submit" id="qBtn">Send to Aaron</button>
+    <p class="hint" id="qMsg">Leave a phone or an email so I can reach you. Your info goes only to me.</p>
+   </form>
+  </div>
+ </section>
+
+ <section>
+  <div class="cta">
+   <img data-seal src="" alt="Aaron Scott logo">
+   <div>
+    <div class="label">Rather talk it through?</div>
+    <p class="story" style="margin-top:4px">Averages only go so far. Call or text me and we'll go through your numbers together. I'm licensed in both states.</p>
+    <div class="act">
+     <a class="btn solid" href="tel:+16152365108">Call or text 615-236-5108</a>
+     <a class="btn ghost" href="mailto:aaron@mymusiccityagent.com?subject=California%20to%20Tennessee%20numbers">Email Aaron</a>
+     <a class="btn ghost" href="https://1aaronscott.com/relocating-to-tennessee" target="_blank" rel="noopener">Relocating to Tennessee</a>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section class="fine">
+  <div class="label" style="margin-bottom:6px">Where the numbers come from</div>
+  <ul>
+   <li><b>Home prices.</b> Zillow Home Value Index for each city: the typical value of mid-priced homes, single-family and condos, as of Oct. 31, 2026. Where Zillow doesn't publish a city figure, the county's typical value is used and labeled that way.</li>
+   <li><b>Rent (3-bedroom).</b> HUD Fair Market Rents. California uses county FY2026 figures. Tennessee uses ZIP-level Small Area FMRs where available. HUD's figures run at the 40th percentile, so nice rentals often cost more.</li>
+   <li><b>Property tax.</b> Tennessee: 2026 city and county rates from the TN Comptroller, applied to 25% of appraised value. California: 1% Prop 13 base plus typical local bonds, estimated at 1.15% of purchase price for a new buyer. Change it to match your tax bill, or enter Mello-Roos or other special assessments.</li>
+   <li><b>Income tax.</b> California 2026 brackets and standard deduction, before credits. Includes the 1% surcharge over $1 million and 1.3% SDI on wages. Tennessee has no income tax on wages or investment income.</li>
+   <li><b>Sales tax.</b> California: CDTFA city rates effective Oct. 1, 2026. Tennessee: 7% state plus local rates from the TN Department of Revenue list. Groceries are taxed at 4% state plus local in Tennessee and are exempt in California. Davidson County's local food rate is 2.25%, including the transit surcharge, as of Nov. 1, 2026.</li>
+   <li><b>Groceries.</b> A USDA moderate-cost food plan for your household size, adjusted by the MERIC grocery index for Q3 2026 (CA 109.4, TN 96.6).</li>
+   <li><b>Gas.</b> AAA state averages: California $5.25 (Dec. 10, 2026) and Tennessee $3.26 (Nov. 23, 2026). State fuel taxes: California 63.4¢ a gallon excise plus sales tax (rates set July 1, 2026). Tennessee: 27.4¢ a gallon.</li>
+   <li><b>Utilities.</b> doxo 2026 median monthly utility bill by state: CA $406, TN $329. EIA September 2026 average electric bills were CA $152 at 30.9¢/kWh and TN $157 at 13.3¢/kWh.</li>
+   <li><b>Car registration.</b> California DMV 2026 fees: $73 registration, $34 CHP fee, a transportation improvement fee by vehicle value, a 0.65% vehicle license fee, and county fees (estimated $10). Tennessee: $26.50 state plus county wheel tax. Wheel tax is $25.75 in Williamson and $55 in Davidson. Other counties are estimated at $50, so check with your county clerk.</li>
+   <li><b>Car insurance.</b> Bankrate statewide averages for full coverage, 2026: CA $3,119 and TN $2,004 a year per car. Each is adjusted up or down by how that city compares to the rest of its state in Insurify's city quotes from October 2026. Beverly Hills comes out about 79% above the California average and San Diego about 13% below. Cities Insurify doesn't list use their county's average, and if the county has no listed cities, the state average. A driver's own record, age and car matter more than any of this.</li>
+   <li><b>Home insurance.</b> Insurify 2026 state averages at $300K and $750K of dwelling coverage, scaled to your rebuild coverage. California fire zones: about $7 per $1,000 of coverage in a fire zone and $9.25 in a high fire zone. That's the midpoint of 2026 market ranges for FAIR Plan policies after the 29.1% average increase on Oct. 15, 2026 ($2,800–$4,200 a year for $500K in a moderate zone, $6,500–$12,000+ for $1M in a high zone). The difference-in-conditions policy adds about 40%, inside the 25–60% range. Real quotes vary a lot by address, roof, brush clearance and wildfire-hardening discounts.</li>
+   <li><b>Tennessee flood.</b> $1,450 a year, the midpoint of the $900–$2,000 range for moderate-risk Tennessee homes in 2026 (Flood Insurance Guru). Homes deep in a flood zone can cost more. Check the address on FEMA's flood map.</li>
+   <li><b>Health insurance.</b> KFF 2027 average benchmark silver premium for a 40-year-old: CA $633 a month and TN $796. Kids are counted at 60% of that. This is the price before tax credits. Your income may lower what you pay.</li>
+  </ul>
+  <p>These are estimates for planning, not tax, legal or financial advice. Your real costs depend on your home, cars, coverage and spending. I'm not a CPA or a lender, so check the big decisions with yours. Figures were current in December 2026.</p>
+ </section>
+</div>
+
+<div class="wrap"><div class="stripe"></div></div>
+<footer>
+ <a href="https://1aaronscott.com" target="_blank" rel="noopener"><img class="fseal" data-seal src="" alt="Aaron Scott logo"></a>
+ <div class="name">Aaron Scott</div>
+ <div class="brk">Coldwell Banker Southern Realty · Coldwell Banker Realty</div>
+ <div class="ct"><a href="tel:+16152365108">615-236-5108</a> · <a href="mailto:aaron@mymusiccityagent.com">aaron@mymusiccityagent.com</a></div>
+ <a href="https://1aaronscott.com" target="_blank" rel="noopener" aria-label="1aaronscott.com" class="wmk"></a>
+ <div class="lic">TN Lic. #369825 · CA DRE #01710252</div>
+</footer>
+
+<script>
+const DATA={"CA": {"Los Angeles": [3681, [["Agoura Hills", 10.25, 1227893, 1, 1.324, 2], ["Altadena (unincorporated)", 10.25, 1121997, 1, 1.324, 2], ["Arcadia", 11.0, 1360201, 1, 1.324, 2], ["Beverly Hills", 10.25, 3744565, 1, 1.791, 1], ["Burbank", 11.0, 1165755, 1, 1.419, 1], ["Calabasas", 11.25, 1685957, 1, 1.324, 2], ["Claremont", 10.25, 1011257, 1, 1.324, 2], ["Culver City", 11.25, 1283330, 1, 1.201, 1], ["Diamond Bar", 10.25, 998035, 1, 1.111, 1], ["Glendale", 11.0, 1174593, 1, 1.772, 1], ["Hermosa Beach", 10.25, 2271464, 1, 1.324, 2], ["Hidden Hills", 10.25, 5034546, 1, 1.324, 2], ["Lancaster", 11.75, 458246, 1, 1.169, 1], ["Long Beach", 11.0, 854209, 1, 1.124, 1], ["Los Angeles (city, incl. Valley neighborhoods)", 10.25, 926192, 1, 1.477, 1], ["Malibu", 10.75, 3186581, 1, 1.324, 2], ["Manhattan Beach", 10.75, 3399282, 1, 1.324, 2], ["Palmdale", 11.75, 495747, 1, 1.213, 1], ["Palos Verdes Estates", 10.25, 2762035, 1, 1.324, 2], ["Pasadena", 11.0, 1183263, 1, 1.207, 1], ["Rancho Palos Verdes", 10.25, 1779990, 1, 1.324, 2], ["Redondo Beach", 10.25, 1475220, 1, 1.324, 2], ["Santa Clarita", 10.25, 782916, 1, 1.194, 1], ["Santa Monica", 11.25, 1677415, 1, 1.329, 1], ["South Pasadena", 11.0, 1683613, 1, 1.324, 2], ["Topanga (unincorporated)", 10.25, 1382623, 1, 1.324, 2], ["Torrance", 10.75, 1108203, 1, 1.117, 1], ["West Hollywood", 11.0, 975367, 1, 1.644, 1], ["Westlake Village", 10.25, 1602669, 1, 1.324, 2], ["Whittier", 11.0, 815115, 1, 1.091, 1], ["Unincorporated LA County", 10.25, 870656, 0, 1.324, 2]]], "Orange": [4393, [["Aliso Viejo", 7.75, 977390, 1, 0.905, 1], ["Anaheim", 7.75, 942424, 1, 1.072, 1], ["Buena Park", 8.75, 930672, 1, 1.072, 1], ["Costa Mesa", 7.75, 1424600, 1, 0.989, 2], ["Coto de Caza (unincorporated)", 7.75, 1969698, 1, 0.989, 2], ["Dana Point", 7.75, 1776801, 1, 0.989, 2], ["Fountain Valley", 8.75, 1384553, 1, 1.053, 1], ["Fullerton", 7.75, 1036715, 1, 0.989, 2], ["Garden Grove", 8.75, 1004468, 1, 1.04, 1], ["Huntington Beach", 7.75, 1350894, 1, 0.982, 1], ["Irvine", 7.75, 1466014, 1, 1.034, 1], ["Ladera Ranch (unincorporated)", 7.75, 1361440, 1, 0.989, 2], ["Laguna Beach", 7.75, 3055807, 1, 0.989, 2], ["Laguna Niguel", 7.75, 1482575, 1, 0.931, 1], ["Lake Forest", 7.75, 1165082, 1, 0.88, 1], ["Mission Viejo", 7.75, 1197505, 1, 0.989, 2], ["Newport Beach", 7.75, 3770005, 1, 1.014, 1], ["Orange", 7.75, 1119746, 1, 0.989, 1], ["Rancho Santa Margarita", 7.75, 996360, 1, 0.989, 2], ["San Clemente", 7.75, 1757243, 1, 0.867, 1], ["San Juan Capistrano", 7.75, 1336621, 1, 0.989, 2], ["Santa Ana", 9.25, 864803, 1, 1.021, 1], ["Tustin", 7.75, 1140708, 1, 0.989, 2], ["Yorba Linda", 7.75, 1394912, 1, 0.989, 2], ["Unincorporated Orange County", 7.75, 1173064, 0, 0.989, 2]]], "San Diego": [3998, [["Carlsbad", 7.75, 1548772, 1, 0.847, 2], ["Chula Vista", 8.75, 847670, 1, 0.841, 1], ["Coronado", 7.75, 2590877, 1, 0.847, 2], ["Del Mar", 8.75, 3865252, 1, 0.847, 2], ["El Cajon", 8.25, 812926, 1, 0.944, 1], ["Encinitas", 7.75, 1936634, 1, 0.847, 2], ["Escondido", 8.75, 837123, 1, 0.899, 1], ["La Mesa", 8.5, 886585, 1, 0.815, 1], ["Oceanside", 8.25, 868127, 1, 0.867, 1], ["Poway", 7.75, 1203531, 1, 0.777, 1], ["Rancho Santa Fe (unincorporated)", 7.75, 4472644, 1, 0.847, 2], ["San Diego (city)", 7.75, 980476, 1, 0.867, 1], ["San Marcos", 8.75, 953541, 1, 0.847, 1], ["Santee", 7.75, 792702, 1, 0.777, 1], ["Vista", 8.25, 873300, 1, 0.841, 1], ["Unincorporated", 7.75, 926871, 0, 0.847, 2]]], "Riverside": [2912, [["Beaumont", 7.75, 534030, 1, 0.867, 1], ["Corona", 8.75, 751475, 1, 0.989, 1], ["Eastvale", 7.75, 924866, 1, 0.901, 2], ["Hemet", 8.75, 441259, 1, 0.88, 1], ["Indian Wells", 7.75, 1457138, 1, 0.901, 2], ["La Quinta", 8.75, 737796, 1, 0.803, 1], ["Lake Elsinore", 8.75, 580997, 1, 0.901, 2], ["Menifee", 8.75, 580085, 1, 0.925, 1], ["Moreno Valley", 8.75, 549833, 1, 0.995, 1], ["Murrieta", 8.75, 683153, 1, 0.957, 1], ["Palm Desert", 8.75, 538454, 1, 0.764, 1], ["Palm Springs", 9.25, 614522, 1, 0.86, 1], ["Rancho Mirage", 7.75, 836491, 1, 0.901, 2], ["Riverside (city)", 8.75, 643121, 1, 0.989, 1], ["Temecula", 8.75, 753528, 1, 0.88, 1], ["Unincorporated Riverside County", 7.75, 602818, 0, 0.901, 2]]], "San Bernardino": [2912, [["Apple Valley", 8.75, 429044, 1, 1.021, 2], ["Big Bear Lake", 7.75, 528492, 1, 1.021, 2], ["Chino", 8.75, 742097, 1, 1.002, 1], ["Chino Hills", 7.75, 965463, 1, 1.014, 1], ["Fontana", 8.75, 631672, 1, 1.04, 1], ["Hesperia", 7.75, 458472, 1, 1.053, 1], ["Highland", 7.75, 537963, 1, 1.021, 2], ["Loma Linda", 7.75, 637504, 1, 1.021, 2], ["Ontario", 8.75, 660106, 1, 1.021, 1], ["Rancho Cucamonga", 7.75, 778836, 1, 1.059, 1], ["Redlands", 8.75, 634224, 1, 0.905, 1], ["San Bernardino (city)", 8.75, 491402, 1, 1.034, 1], ["Victorville", 8.75, 432218, 1, 1.059, 1], ["Unincorporated San Bernardino County", 7.75, 546842, 0, 1.021, 2]]], "Ventura": [3652, [["Camarillo", 7.25, 905178, 1, 0.899, 1], ["Fillmore", 7.25, 688112, 1, 0.963, 2], ["Moorpark", 7.25, 929283, 1, 0.963, 2], ["Oak Park (unincorporated)", 7.25, 1116448, 1, 0.963, 2], ["Ojai", 7.25, 1156194, 1, 0.963, 2], ["Oxnard", 9.25, 762458, 1, 0.892, 1], ["Port Hueneme", 8.75, 625271, 1, 0.963, 2], ["Simi Valley", 7.25, 829518, 1, 1.091, 1], ["Thousand Oaks", 7.25, 1025742, 1, 0.969, 1], ["Ventura (city)", 7.75, 889164, 1, 0.963, 2], ["Unincorporated", 7.25, 870313, 0, 0.963, 2]]], "Santa Barbara": [4075, [["Buellton", 7.75, 914910, 1, 0.74, 2], ["Carpinteria", 9.0, 1555007, 1, 0.74, 2], ["Goleta", 8.75, 1371466, 1, 0.74, 2], ["Lompoc", 8.75, 598759, 1, 0.693, 1], ["Montecito (unincorporated)", 7.75, 5705516, 1, 0.74, 2], ["Santa Barbara (city)", 9.25, 1850616, 1, 0.79, 1], ["Santa Maria", 8.75, 670936, 1, 0.738, 1], ["Unincorporated", 7.75, 1000065, 0, 0.74, 2]]], "San Luis Obispo": [3584, [["Arroyo Grande", 8.75, 1026892, 1, 0.7, 2], ["Atascadero", 8.75, 770921, 1, 0.7, 2], ["Grover Beach", 8.75, 781946, 1, 0.7, 2], ["Morro Bay", 8.75, 943163, 1, 0.7, 2], ["Paso Robles", 8.75, 761538, 1, 0.7, 2], ["Pismo Beach", 8.25, 1093937, 1, 0.7, 2], ["San Luis Obispo (city)", 8.75, 1086813, 1, 0.7, 1], ["Unincorporated SLO County", 7.25, 894408, 0, 0.7, 2]]], "Kern": [2062, [["Bakersfield", 8.25, 385863, 1, 0.854, 1], ["Delano", 8.25, 330937, 1, 0.777, 2], ["Ridgecrest", 9.25, 264632, 1, 0.7, 1], ["Unincorporated Kern County", 8.25, 360164, 0, 0.777, 2]]], "Fresno": [2314, [["Clovis", 8.975, 513924, 1, 0.86, 2], ["Fresno (city)", 8.35, 385532, 1, 0.86, 1], ["Unincorporated Fresno County", 7.975, 404284, 0, 0.86, 2]]], "Sacramento": [3002, [["Citrus Heights", 7.75, 467046, 1, 0.937, 1], ["Elk Grove", 8.75, 619911, 1, 0.937, 1], ["Folsom", 7.75, 750809, 1, 0.86, 1], ["Galt", 9.25, 526984, 1, 0.942, 2], ["Rancho Cordova", 8.75, 525260, 1, 0.942, 2], ["Sacramento (city)", 8.75, 469281, 1, 1.034, 1], ["Unincorporated Sacramento County", 7.75, 519012, 0, 0.942, 2]]], "Placer": [3002, [["Auburn", 7.25, 623051, 1, 0.925, 2], ["Granite Bay (unincorporated)", 7.25, 1164096, 1, 0.925, 2], ["Lincoln", 7.25, 636744, 1, 0.925, 2], ["Loomis", 7.5, 948584, 1, 0.925, 2], ["Rocklin", 7.25, 684759, 1, 0.925, 2], ["Roseville", 7.75, 643049, 1, 0.925, 1], ["Unincorporated Placer County", 7.25, 683323, 0, 0.925, 2]]], "El Dorado": [3002, [["El Dorado Hills (unincorporated)", 7.25, 899086, 1, 1.0, 0], ["Placerville", 8.25, 522225, 1, 1.0, 0], ["Unincorporated", 7.25, 647274, 0, 1.0, 0]]], "Contra Costa": [3724, [["Alamo (unincorporated)", 8.75, 2556069, 1, 0.957, 2], ["Antioch", 9.75, 586725, 1, 0.982, 1], ["Brentwood", 8.75, 775842, 1, 0.854, 1], ["Concord", 9.75, 718177, 1, 0.892, 1], ["Danville", 8.75, 1824109, 1, 0.957, 2], ["Lafayette", 9.25, 1918418, 1, 0.957, 2], ["Martinez", 9.75, 750195, 1, 0.957, 2], ["Moraga", 9.75, 1615235, 1, 0.957, 2], ["Oakley", 8.75, 650586, 1, 0.957, 2], ["Orinda", 9.75, 1954421, 1, 0.957, 2], ["Pittsburg", 9.25, 556230, 1, 0.982, 1], ["Pleasant Hill", 9.25, 973086, 1, 0.957, 2], ["Richmond", 9.75, 602064, 1, 1.143, 1], ["San Ramon", 9.75, 1436135, 1, 0.886, 1], ["Walnut Creek", 9.25, 994044, 1, 0.957, 2], ["Unincorporated Contra Costa County", 8.75, 766821, 0, 0.957, 2]]], "Alameda": [3724, [["Alameda (city)", 10.75, 1152812, 1, 0.975, 2], ["Berkeley", 10.25, 1483806, 1, 1.002, 1], ["Dublin", 10.25, 1206587, 1, 0.835, 1], ["Fremont", 10.25, 1431549, 1, 0.886, 1], ["Hayward", 10.75, 812970, 1, 0.995, 1], ["Livermore", 10.25, 1063377, 1, 0.975, 2], ["Oakland", 10.75, 718271, 1, 1.124, 1], ["Piedmont", 10.25, 2640744, 1, 0.975, 2], ["Pleasanton", 10.25, 1494917, 1, 0.975, 2], ["San Leandro", 10.75, 798071, 1, 1.008, 1], ["Unincorporated Alameda County", 10.25, 1043994, 0, 0.975, 2]]], "Santa Clara": [4602, [["Campbell", 10.5, 1860489, 1, 0.777, 1], ["Cupertino", 9.75, 3007135, 1, 0.899, 1], ["Gilroy", 9.75, 1042616, 1, 0.882, 2], ["Los Altos", 9.75, 4681375, 1, 0.882, 2], ["Los Altos Hills", 9.75, 6054699, 1, 0.882, 2], ["Los Gatos", 9.875, 2608496, 1, 0.882, 2], ["Milpitas", 10.0, 1388851, 1, 0.86, 1], ["Morgan Hill", 9.75, 1313112, 1, 0.882, 2], ["Mountain View", 9.75, 1962122, 1, 0.882, 2], ["Palo Alto", 9.75, 3664293, 1, 0.905, 1], ["San Jose", 10.0, 1360455, 1, 0.899, 1], ["Santa Clara (city)", 9.75, 1655103, 1, 0.937, 1], ["Saratoga", 9.75, 4030982, 1, 0.899, 1], ["Sunnyvale", 9.75, 2019152, 1, 0.882, 2], ["Unincorporated Santa Clara County", 9.75, 1569644, 0, 0.882, 2]]], "San Mateo": [4604, [["Atherton", 9.375, 8711368, 1, 0.907, 2], ["Belmont", 9.875, 2307595, 1, 0.907, 2], ["Burlingame", 9.625, 2900085, 1, 0.907, 2], ["Daly City", 9.875, 1135439, 1, 0.907, 2], ["Foster City", 9.375, 1859413, 1, 0.907, 2], ["Half Moon Bay", 9.875, 1563929, 1, 0.907, 2], ["Hillsborough", 9.375, 5630642, 1, 0.907, 2], ["Menlo Park", 9.375, 2951087, 1, 0.907, 2], ["Millbrae", 9.375, 2093443, 1, 0.907, 2], ["Pacifica", 9.875, 1270817, 1, 0.847, 1], ["Portola Valley", 9.375, 4401619, 1, 0.907, 2], ["Redwood City", 9.875, 1907048, 1, 0.907, 2], ["San Bruno", 9.875, 1313863, 1, 0.907, 2], ["San Carlos", 9.375, 2498483, 1, 0.907, 2], ["San Mateo (city)", 9.625, 1692924, 1, 0.918, 1], ["South San Francisco", 9.875, 1233037, 1, 0.957, 1], ["Unincorporated San Mateo County", 9.375, 1601937, 0, 0.907, 2]]], "San Francisco": [4604, [["San Francisco", 8.625, 1483668, 1, 1.104, 1]]], "Marin": [4604, [["Belvedere", 8.25, 5030112, 1, 0.847, 2], ["Corte Madera", 9.0, 1887888, 1, 0.847, 2], ["Fairfax", 9.0, 1215779, 1, 0.847, 2], ["Larkspur", 9.25, 2176444, 1, 0.847, 2], ["Mill Valley", 9.25, 2189896, 1, 0.847, 2], ["Novato", 9.25, 1063413, 1, 0.847, 1], ["San Rafael", 9.25, 1320989, 1, 0.847, 2], ["Sausalito", 9.25, 1583647, 1, 0.847, 2], ["Unincorporated Marin County", 8.25, 1481994, 0, 0.847, 2]]], "Sonoma": [3887, [["Cloverdale", 10.0, 623167, 1, 0.831, 2], ["Cotati", 10.25, 718923, 1, 0.831, 2], ["Healdsburg", 9.75, 1092703, 1, 0.831, 2], ["Petaluma", 10.25, 896878, 1, 0.828, 1], ["Rohnert Park", 9.75, 705347, 1, 0.831, 2], ["Santa Rosa", 10.0, 705655, 1, 0.835, 1], ["Sonoma (city)", 10.25, 915633, 1, 0.831, 2], ["Unincorporated Sonoma County", 9.25, 780683, 0, 0.831, 2]]], "Napa": [4222, [["American Canyon", 7.75, 722416, 1, 0.815, 2], ["Calistoga", 7.75, 1063742, 1, 0.815, 2], ["Napa (city)", 8.75, 853267, 1, 0.815, 1], ["Unincorporated Napa County", 7.75, 862121, 0, 0.815, 2]]], "Solano": [2911, [["Benicia", 9.625, 773057, 1, 0.947, 2], ["Dixon", 8.375, 601957, 1, 0.947, 2], ["Fairfield", 8.375, 595662, 1, 0.912, 1], ["Rio Vista", 9.125, 448000, 1, 0.947, 2], ["Vacaville", 8.125, 597513, 1, 0.947, 2], ["Vallejo", 9.25, 513894, 1, 0.982, 1], ["Unincorporated Solano County", 7.375, 567744, 0, 0.947, 2]]], "San Joaquin": [2423, [["Lathrop", 8.75, 616457, 1, 0.989, 1], ["Lodi", 8.25, 506704, 1, 0.886, 1], ["Manteca", 9.0, 570528, 1, 0.945, 2], ["Mountain House", 7.75, 518421, 0, 0.945, 2], ["Ripon", 7.75, 672361, 1, 0.945, 2], ["Stockton", 9.0, 422041, 1, 0.963, 1], ["Tracy", 8.25, 663574, 1, 0.944, 1], ["Unincorporated San Joaquin County", 7.75, 518421, 0, 0.945, 2]]], "Stanislaus": [2442, [["Ceres", 8.375, 447206, 1, 0.912, 1], ["Modesto", 8.875, 441475, 1, 0.925, 1], ["Oakdale", 8.375, 550850, 1, 0.918, 2], ["Turlock", 8.625, 479611, 1, 0.918, 2], ["Unincorporated Stanislaus County", 7.875, 461614, 0, 0.918, 2]]], "Monterey": [3623, [["Carmel-by-the-Sea", 9.25, 2443008, 1, 1.0, 0], ["Del Rey Oaks", 9.25, 884607, 1, 1.0, 0], ["Marina", 9.25, 866910, 1, 1.0, 0], ["Monterey (city)", 9.25, 1162601, 1, 1.0, 0], ["Pacific Grove", 9.25, 1371308, 1, 1.0, 0], ["Salinas", 9.25, 750963, 1, 1.0, 0], ["Unincorporated (incl. Pebble Beach)", 8.75, 846002, 0, 1.0, 0]]], "Santa Cruz": [5377, [["Capitola", 9.25, 1237299, 1, 0.719, 2], ["Santa Cruz (city)", 9.75, 1350137, 1, 0.719, 1], ["Unincorporated Santa Cruz County", 9.5, 1139881, 0, 0.719, 2]]]}, "TN": {"Williamson": [25.75, [["Brentwood", 1.49, 2.75, 2.75, 3210, 1392686, 1, 0.965, 2], ["Fairview", 2.1404, 2.75, 2.75, 2080, 541969, 1, 0.965, 2], ["Franklin, inside Franklin Special School District", 2.2433, 2.75, 2.75, 2860, 912975, 1, 0.965, 1], ["Franklin, outside Franklin Special School District", 1.566, 2.75, 2.75, 2910, 912975, 1, 0.965, 1], ["Nolensville", 1.64, 2.75, 2.75, 3470, 831697, 1, 0.965, 2], ["Spring Hill (Williamson County part)", 2.009, 2.75, 2.75, 2710, 514781, 1, 0.965, 2], ["Thompson's Station", 1.403, 2.75, 2.75, 3130, 729865, 1, 0.965, 2], ["Unincorporated, inside Franklin Special School District", 1.9473, 2.75, 2.75, 2970, 916644, 0, 0.965, 2], ["Unincorporated Williamson County", 1.3, 2.75, 2.75, 2970, 916644, 0, 0.965, 2]]], "Davidson": [55.0, [["Nashville, Urban Services District", 2.814, 2.75, 2.25, 2540, 423527, 1, 1.195, 1], ["Outside the Urban Services District", 2.782, 2.75, 2.25, 2540, 422036, 0, 1.195, 2], ["Belle Meade", 3.0831, 2.75, 2.25, 2900, 3367794, 2, 1.195, 2], ["Goodlettsville (Davidson County part)", 3.2888, 2.75, 2.25, 2540, 384284, 1, 1.195, 2], ["Ridgetop (Davidson County part)", 3.131, 2.75, 2.25, 2540, 388390, 1, 1.195, 2]]], "Maury": [50.0, [["Columbia", 1.9758, 2.75, 2.75, 1701, 367260, 1, 1.0, 0], ["Mount Pleasant", 2.8665, 2.75, 2.75, 1701, 274808, 1, 1.0, 0], ["Spring Hill (Maury County part)", 2.108, 2.75, 2.75, 2710, 514781, 1, 1.0, 0], ["Unincorporated Maury County", 1.369, 2.75, 2.75, 1701, 398107, 0, 1.0, 0]]], "Rutherford": [50.0, [["Eagleville", 1.7978, 2.75, 2.75, 2225, 531983, 1, 1.032, 2], ["La Vergne", 1.9244, 2.75, 2.75, 2670, 341555, 1, 1.032, 2], ["Murfreesboro", 2.2414, 2.75, 2.75, 2225, 420822, 1, 1.054, 1], ["Smyrna", 1.9143, 2.75, 2.75, 2120, 397360, 1, 1.01, 1], ["Unincorporated Rutherford County", 1.4885, 2.75, 2.75, 2225, 410122, 0, 1.032, 2]]], "Wilson": [50.0, [["Lebanon, inside Lebanon Special School District", 1.7503, 2.75, 2.75, 1800, 441132, 1, 1.0, 0], ["Lebanon, Wilson County Schools zone", 1.5711, 2.75, 2.75, 1800, 441132, 1, 1.0, 0], ["Mt. Juliet", 1.4457, 2.75, 2.75, 2930, 554875, 1, 1.0, 0], ["Watertown", 1.5459, 2.75, 2.75, 2400, 416054, 1, 1.0, 0], ["Unincorporated, inside Lebanon Special School District", 1.3449, 2.75, 2.75, 2400, 494566, 0, 1.0, 0], ["Unincorporated Wilson County", 1.1657, 2.75, 2.75, 2400, 494566, 0, 1.0, 0]]], "Sumner": [50.0, [["Gallatin", 1.9505, 2.75, 2.75, 2170, 433026, 1, 1.025, 2], ["Goodlettsville (Sumner County part)", 1.9278, 2.25, 2.25, 2300, 384284, 1, 1.025, 2], ["Hendersonville", 2.0093, 2.75, 2.25, 2430, 511922, 1, 1.025, 1], ["Millersville (Sumner County part)", 2.0908, 2.25, 2.25, 2300, 438360, 0, 1.025, 2], ["Mitchellville", 1.6744, 2.25, 2.25, 2300, 438360, 0, 1.025, 2], ["Portland (Sumner County part)", 2.321, 2.25, 2.25, 2300, 329256, 1, 1.025, 2], ["Westmoreland", 2.251, 2.25, 2.25, 2300, 283487, 1, 1.025, 2], ["White House (Sumner County part)", 2.3171, 2.75, 2.75, 2300, 385696, 1, 1.025, 2], ["Unincorporated Sumner County", 1.421, 2.25, 2.25, 2300, 438360, 0, 1.025, 2]]], "Bedford": [50.0, [["Bell Buckle", 1.9352, 2.75, 2.75, 1414, 431071, 1, 1.0, 0], ["Normandy", 1.9012, 2.75, 2.75, 1414, 325535, 0, 1.0, 0], ["Shelbyville", 2.5181, 2.75, 2.75, 1414, 307980, 1, 1.0, 0], ["Wartrace", 2.5883, 2.75, 2.75, 1414, 325535, 0, 1.0, 0], ["Unincorporated Bedford County", 1.5083, 2.75, 2.75, 1414, 325535, 0, 1.0, 0]]], "Cannon": [50.0, [["Woodbury", 2.1892, 2.75, 2.75, 2211, 312837, 1, 1.0, 0], ["Unincorporated Cannon County", 1.626, 2.75, 2.75, 2211, 318728, 0, 1.0, 0]]], "Cheatham": [50.0, [["Ashland City", 2.2178, 2.75, 2.75, 1980, 345763, 1, 1.0, 0], ["Kingston Springs", 2.373, 2.75, 2.75, 1980, 473930, 1, 1.0, 0], ["Pegram", 2.0729, 2.75, 2.75, 1980, 443148, 1, 1.0, 0], ["Unincorporated, Cheatham County Fire District", 1.9283, 2.25, 2.25, 1980, 392542, 0, 1.0, 0], ["Unincorporated, Harpeth Ridge Fire District", 1.8111, 2.25, 2.25, 1980, 392542, 0, 1.0, 0], ["Unincorporated, no special district", 1.753, 2.25, 2.25, 1980, 392542, 0, 1.0, 0]]], "Coffee": [50.0, [["Manchester", 2.5456, 2.75, 2.75, 1281, 317194, 1, 1.0, 0], ["Tullahoma (Coffee County part)", 2.9757, 2.75, 2.75, 1281, 288863, 1, 1.0, 0], ["Unincorporated, industrial park district", 1.7993, 2.75, 2.75, 1281, 303460, 0, 1.0, 0], ["Unincorporated Coffee County", 1.6283, 2.75, 2.75, 1281, 303460, 0, 1.0, 0]]], "DeKalb": [50.0, [["Alexandria", 1.9636, 2.75, 2.75, 1143, 296002, 0, 1.0, 0], ["Liberty", 1.6364, 2.75, 2.75, 1143, 296002, 0, 1.0, 0], ["Smithville", 2.077, 2.75, 2.75, 1143, 281266, 1, 1.0, 0], ["Unincorporated DeKalb County", 1.5571, 2.75, 2.75, 1143, 296002, 0, 1.0, 0]]], "Dickson": [50.0, [["Burns", 2.0533, 2.75, 2.75, 1680, 449803, 1, 1.0, 0], ["Charlotte", 1.8107, 2.75, 2.75, 1680, 335519, 1, 1.0, 0], ["Dickson", 2.4, 2.75, 2.75, 1680, 340928, 1, 1.0, 0], ["Vanleer", 1.7186, 2.75, 2.75, 1680, 331463, 1, 1.0, 0], ["White Bluff", 2.28, 2.75, 2.75, 1680, 340290, 1, 1.0, 0], ["Unincorporated Dickson County", 1.69, 2.75, 2.75, 1680, 357362, 0, 1.0, 0]]], "Hickman": [50.0, [["Centerville", 2.5026, 2.75, 2.75, 1277, 239231, 1, 1.0, 0], ["Unincorporated Hickman County", 1.76, 2.75, 2.75, 1277, 180455, 0, 1.0, 0]]], "Houston": [50.0, [["Erin", 2.0612, 2.75, 2.75, 1253, 225752, 0, 1.0, 0], ["Tennessee Ridge", 1.9245, 2.75, 2.75, 1253, 225752, 0, 1.0, 0], ["Unincorporated Houston County", 1.4668, 2.75, 2.75, 1253, 225752, 0, 1.0, 0]]], "Humphreys": [50.0, [["McEwen", 1.8704, 2.75, 2.75, 1189, 272488, 1, 1.0, 0], ["New Johnsonville", 2.0348, 2.75, 2.75, 1189, 249998, 0, 1.0, 0], ["Waverly", 2.424, 2.75, 2.75, 1189, 240727, 1, 1.0, 0], ["Unincorporated Humphreys County", 1.4864, 2.75, 2.75, 1189, 249998, 0, 1.0, 0]]], "Lewis": [50.0, [["Hohenwald", 1.69, 2.75, 2.75, 1286, 235432, 1, 1.0, 0], ["Unincorporated Lewis County", 1.0335, 2.75, 2.75, 1286, 241443, 0, 1.0, 0]]], "Macon": [50.0, [["Lafayette", 1.8054, 2.75, 2.75, 1290, 264280, 1, 1.0, 0], ["Red Boiling Springs", 2.2846, 2.75, 2.75, 1290, 193357, 1, 1.0, 0], ["Unincorporated Macon County", 1.3346, 2.75, 2.75, 1290, 260159, 0, 1.0, 0]]], "Marshall": [50.0, [["Chapel Hill", 2.875063, 2.25, 2.25, 1373, 382051, 1, 1.0, 0], ["Cornersville", 2.8987, 2.25, 2.25, 1373, 318350, 0, 1.0, 0], ["Lewisburg", 3.3987, 2.25, 2.25, 1373, 288851, 1, 1.0, 0], ["Petersburg (Marshall County part)", 3.0403, 2.25, 2.25, 1373, 318350, 0, 1.0, 0], ["Unincorporated Marshall County", 1.9687, 2.25, 2.25, 1373, 318350, 0, 1.0, 0]]], "Montgomery": [50.0, [["Clarksville", 3.11, 2.5, 2.5, 1871, 316598, 1, 1.091, 1], ["Unincorporated Montgomery County", 2.1, 2.5, 2.5, 1871, 317409, 0, 1.091, 2]]], "Robertson": [50.0, [["Adams", 2.1, 2.75, 2.75, 1800, 453237, 1, 1.0, 0], ["Cedar Hill", 1.93, 2.75, 2.75, 1800, 427730, 1, 1.0, 0], ["Coopertown", 2.15, 2.75, 2.75, 1800, 464248, 1, 1.0, 0], ["Greenbrier", 3.1, 2.75, 2.75, 1750, 377058, 1, 1.0, 0], ["Millersville (Robertson County part)", 2.4698, 2.75, 2.75, 1800, 367810, 0, 1.0, 0], ["Portland (Robertson County part)", 2.7, 2.75, 2.75, 1800, 329256, 1, 1.0, 0], ["Ridgetop (Robertson County part)", 2.1786, 2.75, 2.75, 1800, 388390, 1, 1.0, 0], ["Springfield", 2.6453, 2.75, 2.75, 1850, 326941, 1, 1.0, 0], ["White House (Robertson County part)", 2.6961, 2.75, 2.75, 1800, 385696, 1, 1.0, 0], ["Unincorporated Robertson County", 1.8, 2.75, 2.75, 1800, 367810, 0, 1.0, 0]]], "Smith": [50.0, [["Carthage", 1.9097, 2.75, 2.75, 1368, 278575, 1, 1.0, 0], ["Gordonsville", 1.768, 2.75, 2.75, 1368, 307922, 0, 1.0, 0], ["South Carthage", 1.8796, 2.0, 2.0, 1368, 307922, 0, 1.0, 0], ["Unincorporated Smith County", 1.3023, 2.0, 2.0, 1368, 307922, 0, 1.0, 0]]], "Stewart": [50.0, [["Cumberland City", 1.9854, 2.25, 2.25, 1396, 246596, 0, 1.0, 0], ["Dover", 2.2589, 2.75, 2.75, 1396, 251889, 1, 1.0, 0], ["Unincorporated Stewart County", 1.4862, 2.25, 2.25, 1396, 246596, 0, 1.0, 0]]], "Trousdale": [50.0, [["Hartsville, urban services district", 2.7731, 2.25, 2.25, 2211, 325313, 1, 1.0, 0], ["Rest of the county, general services", 2.1, 2.25, 2.25, 2211, 356073, 0, 1.0, 0]]]}};
+const CA=DATA.CA, TN=DATA.TN;
+const $=id=>document.getElementById(id);
+const fmt=n=>(n<0?"-":"")+"$"+Math.round(Math.abs(n)).toLocaleString("en-US");
+const num=id=>{const v=parseFloat($(id).value);return isFinite(v)?v:0};
+
+// ---- constants (all dated in the fine print) ----
+const K={
+ caBr:{single:[[10756,.01],[25499,.02],[40245,.04],[55866,.06],[70606,.08],[360659,.093],[432787,.103],[721314,.113],[Infinity,.123]],
+       mfj:[[21512,.01],[50998,.02],[80490,.04],[111732,.06],[141212,.08],[721318,.093],[865574,.103],[1442628,.113],[Infinity,.123]]},
+ caStd:{single:5540,mfj:11080}, sdi:.013,
+ groceryBase:[0,370,800,1150,1500,1800,2100,2400], caGroc:109.4, tnGroc:96.6, tnFoodState:4.0,
+ gas:{ca:5.25,tn:3.26}, caExcise:.634, caGasStateST:.0225, tnFuel:.274,
+ util:{ca:406,tn:329}, carIns:{ca:3119,tn:2004},
+ home:{ca:[2064,4404],tn:[3072,6792]},
+ health:{ca:633,tn:796}, kidFactor:.6,
+ caPropRate:1.15, tnState:7.0, floodTN:1450
+};
+function tif(v){return v<5000?33:v<25000?66:v<35000?132:v<60000?198:231}
+function caIncomeTax(inc,filing){
+ const t=Math.max(0,inc-K.caStd[filing]);let tax=0,prev=0;
+ for(const [top,r] of K.caBr[filing]){if(t>prev){tax+=(Math.min(t,top)-prev)*r}prev=top;if(t<=top)break}
+ if(t>1e6)tax+=(t-1e6)*.01;return tax;
+}
+function pmt(p,ratePct,yrs){const r=ratePct/100/12,n=yrs*12;if(p<=0)return 0;if(r===0)return p/n;return p*r/(1-Math.pow(1+r,-n))}
+function homeIns(cov,pts){const [a,b]=pts;const slope=(b-a)/450000;return cov>=300000?a+(cov-300000)*slope:Math.max(0,a*cov/300000)}
+
+// ---- state ----
+let filing="mfj",mode="own",health="market",fire=null,flood=null;
+const FIRE={fire:{fair:7.0,dic:.40,lab:"Fire zone: FAIR Plan + DIC"},high:{fair:9.25,dic:.40,lab:"High fire zone: FAIR Plan + DIC"}};
+const T={}; // tune values
+const tuneDefs=[
+ ["ptax","Property tax rate","%",0],["mello","Special assessments / yr","$",1],
+ ["stax","Sales tax rate","%",0],["food","Grocery tax rate","%",0],["gas","Gas, per gallon","$",0],["util","Utilities / mo","$",1],
+ ["reg","Wheel tax / car","$",1],["cins","Car insurance / yr, per car","$",1],["hins","Health premium / adult / mo","$",1],["groc","Grocery price index","",0]
+];
+function fill(sel,arr,val){sel.innerHTML=arr.map(x=>`<option${x===val?" selected":""}>${x}</option>`).join("")}
+function aCity(){const c=CA[$("aCounty").value];return c[1].find(x=>x[0]===$("aCity").value)||c[1][0]}
+function bCity(){const c=TN[$("bCounty").value];return c[1].find(x=>x[0]===$("bCity").value)||c[1][0]}
+function defaults(){
+ const ac=CA[$("aCounty").value],a=aCity(),bc=TN[$("bCounty").value],b=bCity();
+ return {
+  a:{price:a[2],rent:ac[0],ptax:K.caPropRate,mello:0,stax:a[1],food:0,gas:K.gas.ca,util:K.util.ca,reg:"—",cins:Math.round(K.carIns.ca*a[4]),hins:K.health.ca,groc:K.caGroc},
+  b:{price:b[5],rent:b[4],ptax:b[1],mello:"—",stax:K.tnState+b[2],food:K.tnFoodState+b[3],gas:K.gas.tn,util:K.util.tn,reg:bc[0],cins:Math.round(K.carIns.tn*b[7]),hins:K.health.tn,groc:K.tnGroc}
+ };
+}
+function buildTune(){
+ const d=defaults();
+ let h=`<div class="h">Item</div><div class="h">A · CA</div><div class="h">B · TN</div>`;
+ for(const [k,lab,u] of tuneDefs){
+  let l=lab; if(k==="ptax")l="Property tax rate<br><span class='hint'>CA: % of price · TN: per $100 assessed</span>";
+  const cell=(s)=>{const v=d[s][k];if(v==="—")return `<div class="hint" style="text-align:center">n/a</div>`;return `<input type="number" inputmode="decimal" step="any" id="t_${s}_${k}" value="${+(+v).toFixed(4)}">`};
+  h+=`<div>${l}</div>${cell("a")}${cell("b")}`;
+ }
+ $("tunegrid").innerHTML=h;
+ $("tunegrid").querySelectorAll("input").forEach(i=>i.addEventListener("input",calc));
+ for(const s of ["a","b"])for(const k of ["price","rent"])$(`t_${s}_${k}`).value=Math.round(d[s][k]);
+ const sh=(n,c)=>/^(Unincorporated|Outside|Rest of)/.test(n)?c+" County":n.replace(/ \(.*\)/,"").split(",")[0];
+ const A=aCity(),B=bCity(),src=(isCity,n,c)=>isCity===2?`Zillow typical home value for ${sh(n,c)}, April 2026 (latest published for this city).`:isCity?`Zillow typical home value for ${sh(n,c)}, Oct. 2026.`:`No Zillow figure for ${sh(n,c)}, so this is the ${c} County typical value. Type your own.`;
+ $("priceSrc").textContent=`A: ${src(A[3],A[0],$("aCounty").value)} B: ${src(B[6],B[0],$("bCounty").value)}`;
+}
+function tv(s,k){const el=$(`t_${s}_${k}`);if(!el)return 0;const v=parseFloat(el.value);return isFinite(v)?v:0}
+
+// ---- calc ----
+function calc(){
+ const inc=num("income"),adults=Math.max(1,num("adults")),kids=Math.max(0,num("kids")),w2=$("w2").checked;
+ const cars=Math.max(0,num("cars")),carval=num("carval"),miles=num("miles"),mpg=Math.max(1,num("mpg")),spend=num("spend");
+ const down=num("down")/100,rate=num("rate"),dwell=num("dwell");
+ const hh=Math.min(7,Math.round(adults+kids));
+ const own=mode==="own";
+ const A={},B={},nA={},nB={};
+ const pA=tv("a","price"),pB=tv("b","price");
+ // housing
+ if(own){
+  A.house=pmt(pA*(1-down),rate,30);B.house=pmt(pB*(1-down),rate,30);
+  nA.house=`${fmt(pA)} home, ${Math.round(down*100)}% down`;nB.house=`${fmt(pB)} home, ${Math.round(down*100)}% down`;
+  A.ptax=pA*tv("a","ptax")/100/12;B.ptax=pB*.25*tv("b","ptax")/100/12;
+  nA.ptax=`${tv("a","ptax")}% of price`;nB.ptax=`$${tv("b","ptax")} per $100 on 25% of value`;
+  B.hins=homeIns(dwell,K.home.tn)/12;nB.hins=`${fmt(dwell)} rebuild coverage`;
+  B.flood=flood==="flood"?K.floodTN/12:0;if(flood==="flood"){B.hins+=B.flood;nB.hins+=` + flood ${fmt(K.floodTN)}/yr`}else if(flood===null)nB.hins+=" · flood zone not answered";
+  if(fire!=="fire"&&fire!=="high"){A.hins=homeIns(dwell,K.home.ca)/12;nA.hins=`${fmt(dwell)} rebuild coverage`+(fire===null?" · fire zone not answered":"");A.fair=0}
+  else{const f=FIRE[fire],fp=dwell/1000*f.fair,dic=fp*f.dic;A.hins=(fp+dic)/12;A.fair=fp;A.dic=dic;
+   nA.hins=`${f.lab}: ${fmt(fp)} + ${fmt(dic)}/yr`;}
+  A.mello=tv("a","mello")/12;
+ } else {
+  A.house=tv("a","rent");B.house=tv("b","rent");nA.house=nB.house="3-bedroom rent";
+  A.ptax=B.ptax=A.hins=B.hins=0;A.mello=0;
+ }
+ // income tax
+ A.itax=caIncomeTax(inc,filing)/12;B.itax=0;
+ nA.itax=inc>0?`${(caIncomeTax(inc,filing)/inc*100).toFixed(1)}% of income`:"";nB.itax="No state income tax";
+ A.sdi=w2?inc*K.sdi/12:0;B.sdi=0;nA.sdi=w2?"1.3% of wages, no cap":"Not on self-employment income";nB.sdi="None";
+ // sales tax
+ const sa=tv("a","stax"),sb=tv("b","stax");
+ A.stax=spend*sa/100;B.stax=spend*sb/100;nA.stax=`${sa}% on ${fmt(spend)}`;nB.stax=`${sb}% on ${fmt(spend)}`;
+ // groceries
+ const gbase=K.groceryBase[Math.max(1,hh)]||2400;
+ const gA=gbase*tv("a","groc")/100,gB0=gbase*tv("b","groc")/100,fb=tv("b","food");
+ A.groc=gA;B.groc=gB0*(1+fb/100);
+ nA.groc=`Household of ${hh}, no grocery tax`;nB.groc=`Household of ${hh}, incl. ${fb}% grocery tax`;
+ const groceryTaxB=gB0*fb/100;
+ // gas
+ const gal=cars*miles/mpg,gpa=tv("a","gas"),gpb=tv("b","gas");
+ A.gas=gal*gpa;B.gas=gal*gpb;nA.gas=`${Math.round(gal)} gal at $${gpa.toFixed(2)}`;nB.gas=`${Math.round(gal)} gal at $${gpb.toFixed(2)}`;
+ const caGasST=K.caGasStateST+Math.max(0,sa-7.25)/100;
+ const gasTaxA=gal*(K.caExcise+(gpa-gpa/(1+caGasST))),gasTaxB=gal*K.tnFuel;
+ // utilities
+ A.util=tv("a","util");B.util=tv("b","util");nA.util="Electric, gas, water, trash";nB.util=nA.util;
+ // registration
+ const vlf=carval*.0065,regA1=73+34+tif(carval)+vlf+10,wheel=tv("b","reg"),regB1=26.5+wheel;
+ A.reg=cars*regA1/12;B.reg=cars*regB1/12;
+ nA.reg=`${fmt(regA1)}/yr per car, incl. ${fmt(vlf)} VLF`;nB.reg=`${fmt(regB1)}/yr per car, incl. wheel tax`;
+ // car insurance
+ A.cins=cars*tv("a","cins")/12;B.cins=cars*tv("b","cins")/12;
+ const cl=f=>f===1?"city rate":f===2?"county avg":"state avg";
+ nA.cins=`${cars} car${cars==1?"":"s"}, ${fmt(tv("a","cins"))}/yr each, ${cl(aCity()[5])}`;nB.cins=`${cars} car${cars==1?"":"s"}, ${fmt(tv("b","cins"))}/yr each, ${cl(bCity()[8])}`;
+ // health
+ if(health==="employer"){A.health=B.health=num("emp");nA.health=nB.health="Your employer premium"}
+ else{const units=adults+Math.min(kids,3)*K.kidFactor;A.health=units*tv("a","hins");B.health=units*tv("b","hins");
+  nA.health=nB.health=`${adults} adult${adults==1?"":"s"}${kids?`, ${kids} kid${kids==1?"":"s"}`:""}, before tax credits`;}
+ // privilege
+ B.priv=$("priv").checked?400/12:0;
+ // rows
+ const rows=[
+  ["house",own?"Mortgage payment":"Rent",own?"Principal & interest, 30-year":""],
+  ...(own?[["ptax","Property tax",""],["hins","Home insurance",""]]:[]),
+  ["itax","State income tax",""],["sdi","Payroll disability tax (SDI)",""],
+  ["stax","Sales tax on everyday shopping",""],["groc","Groceries",""],["gas","Gas",""],["util","Utilities",""],
+  ["reg","Car registration & fees",""],["cins","Car insurance",""],["health","Health insurance",""]
+ ];
+ if(own&&A.mello>0){rows.splice(3,0,["mello","Mello-Roos / special assessments",""]);nA.mello=fmt(A.mello*12)+"/yr";B.mello=0;nB.mello="None entered"}
+ if(B.priv>0){rows.push(["priv","Professional privilege tax",""]);A.priv=0;nA.priv="None";nB.priv="$400/yr"}
+ let tA=0,tB=0,h="";
+ for(const [k,lab,sub] of rows){
+  const a=A[k]||0,b=B[k]||0;tA+=a;tB+=b;
+  const wa=a<b-.5?" win":"",wb=b<a-.5?" win":"",z=(a<.5&&b<.5)?" zero":"";
+  h+=`<div class="lrow${z}"><div class="item">${lab}${sub?`<small>${sub}</small>`:""}</div><div class="v${wa}">${fmt(a)}<span class="d">${nA[k]||""}</span></div><div class="v${wb}">${fmt(b)}<span class="d">${nB[k]||""}</span></div></div>`;
+ }
+ $("rows").innerHTML=h;$("tA").textContent=fmt(tA);$("tB").textContent=fmt(tB);
+ const short=(n,c)=>/^(Unincorporated|Outside|Rest of)/.test(n)?c+" County":n.replace(/ \(.*\)/,"").split(",")[0];
+ const an=short(aCity()[0],$("aCounty").value),bn=short(bCity()[0],$("bCounty").value);
+ $("hA").textContent=an;$("hB").textContent=bn;
+ $("vpA").textContent=an.endsWith("County")?an+", CA":`${an}, ${$("aCounty").value} County`;$("vpB").textContent=bn.endsWith("County")?bn+", TN":`${bn}, ${$("bCounty").value} County`;
+ $("vnA").textContent=fmt(tA);$("vnB").textContent=fmt(tB);
+ $("vyA").textContent=`${fmt(tA*12)} a year`;$("vyB").textContent=`${fmt(tB*12)} a year`;
+ const mx=Math.max(tA,tB,1);$("vbA").style.width=(tA/mx*100)+"%";$("vbB").style.width=(tB/mx*100)+"%";
+ const d=tA-tB;
+ $("say").innerHTML=Math.abs(d)<1?`It's a wash. The two places cost about the same each month.`:
+  (d>0?`Life in <b>${bn}</b> runs about <b>${fmt(d)}</b> less a month than <b>${an}</b>.<span class="sub">That's ${fmt(d*12)} a year, or ${fmt(d*60)} over five years.</span>`
+      :`Life in <b>${bn}</b> runs about <b>${fmt(-d)}</b> more a month than <b>${an}</b>.<span class="sub">That's ${fmt(-d*12)} a year. Check the lines above to see which ones drive it.</span>`);
+ const miss=[];if(own&&fire===null)miss.push("the California fire zone question");if(own&&flood===null)miss.push("the Tennessee flood zone question");
+ $("hzWarn").style.display=miss.length?"":"none";$("hzWarn").innerHTML=miss.length?`Not done yet: answer ${miss.join(" and ")} at the top. In a California fire zone, insurance can add thousands a year.`:"";
+ // sneaky
+ const led=(t,v)=>`<div class="led"><span class="t">${t}</span><span class="dots"></span><span class="amt">${v}</span></div>`;
+ let sA=led("State income tax",fmt(A.itax)+"/mo");
+ if(A.sdi>0)sA+=led("SDI payroll tax",fmt(A.sdi)+"/mo");
+ sA+=led("Fuel taxes inside the pump price",fmt(gasTaxA)+"/mo");
+ sA+=`<div class="led note">63.4¢ a gallon excise plus sales tax on fuel. Cap-and-trade and clean-fuel program costs add more, but they're built into the price rather than charged as taxes.</div>`;
+ if(cars>0)sA+=led("Vehicle license fee (0.65% of car value)",fmt(cars*vlf)+"/yr");
+ sA+=led(`Sales tax, ${sa}%`,fmt(A.stax)+"/mo");
+ if(A.mello>0)sA+=led("Mello-Roos / special assessments",fmt(A.mello*12)+"/yr");
+ if(own&&fire!=="none"){sA+=led("FAIR Plan fire policy",fmt(A.fair)+"/yr")+led("Difference-in-conditions policy",fmt(A.dic)+"/yr");
+  sA+=`<div class="led note">The FAIR Plan covers fire and smoke only. A second policy picks up theft, water damage and liability, and lenders usually want both. FAIR Plan rates went up an average of 29.1% on Oct. 15, 2026, and earthquake coverage is a third, separate policy.</div>`;}
+ else if(own)sA+=`<div class="led note">If the home is in a fire zone, use the fire zone switch under Housing. Many carriers won't write new policies there, and the backup option costs a lot more.</div>`;
+ sA+=`<div class="led note">Many cities also charge a utility users tax on your electric, gas and phone bills. It's built into the utility average here.</div>`;
+ let sB=led("Tax on groceries",fmt(groceryTaxB)+"/mo");
+ sB+=`<div class="led note">California doesn't tax groceries. Tennessee charges ${K.tnFoodState}% state plus ${fb-K.tnFoodState}% local.</div>`;
+ sB+=led(`Sales tax, ${sb}%`,fmt(B.stax)+"/mo");
+ if(cars>0)sB+=led("County wheel tax",fmt(cars*wheel)+"/yr");
+ sB+=led("Fuel taxes inside the pump price",fmt(gasTaxB)+"/mo");
+ if(B.priv>0)sB+=led("Professional privilege tax","$400/yr");
+ if(own&&flood==="flood")sB+=led("Flood insurance (FEMA flood zone)",fmt(K.floodTN)+"/yr");
+ sB+=`<div class="led note">Tennessee policies often carry a separate wind and hail deductible of 1% to 5% of the dwelling amount. On ${fmt(dwell)}, a 2% deductible is ${fmt(dwell*.02)} out of pocket on a tornado or hail claim.</div>`;
+ sB+=led("Home insurance vs. California",(own?fmt((B.hins-A.hins)*12)+"/yr":"n/a"));
+ sB+=`<div class="led note">Tennessee's average homeowners premium runs higher because of wind and hail claims. California's runs lower on average, unless the home is in a wildfire zone.</div>`;
+ $("snA").innerHTML=sA;$("snB").innerHTML=sB;
+ $("oneTime").innerHTML=own?
+  led("TN transfer tax when you buy (0.37%)",fmt(pB*.0037))+
+  led("TN mortgage recording tax (0.115% of loan)",fmt(Math.max(0,pB*(1-down)-2000)*.00115))+
+  led("CA county transfer tax when you sell ($1.10 per $1,000)",fmt(pA*.0011))+
+  `<div class="led note">Who pays transfer taxes is negotiable and varies by local custom. Some California cities add their own transfer tax on top of the county's. In Los Angeles, the Measure ULA tax applies to sales over about $5.3 million.</div>`
+  :`<div class="led note">Renters skip the transfer and recording taxes. If you buy later, ask me about Tennessee's 0.37% transfer tax.</div>`;
+}
+
+// ---- wiring ----
+function setA(county){fill($("aCounty"),Object.keys(CA),county);fill($("aCity"),CA[county][1].map(x=>x[0]))}
+function setB(county){fill($("bCounty"),Object.keys(TN),county);fill($("bCity"),TN[county][1].map(x=>x[0]))}
+setA("Los Angeles");setB("Williamson");
+$("bCity").value="Franklin, outside Franklin Special School District";
+$("aCity").value="Los Angeles (city, incl. Valley neighborhoods)";
+$("aCounty").addEventListener("change",e=>{setA(e.target.value);buildTune();calc()});
+$("bCounty").addEventListener("change",e=>{setB(e.target.value);buildTune();calc()});
+$("aCity").addEventListener("change",()=>{buildTune();calc()});
+$("bCity").addEventListener("change",()=>{buildTune();calc()});
+$("resetBtn").addEventListener("click",()=>{buildTune();calc()});
+function seg(id,cb){$(id).querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{$(id).querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on");cb(b.dataset.v);calc()}))}
+seg("filing",v=>filing=v);
+seg("mode",v=>{mode=v;document.querySelectorAll(".ownonly").forEach(e=>e.style.display=v==="own"?"":"none");document.querySelectorAll(".rentonly").forEach(e=>e.style.display=v==="rent"?"":"none")});
+seg("fire",v=>{fire=v;$("hzA").classList.add("done");$("hzA").querySelector(".req").textContent="✓ Answered"});
+seg("flood",v=>{flood=v;$("hzB").classList.add("done");$("hzB").querySelector(".req").textContent="✓ Answered"});
+seg("health",v=>{health=v;$("empwrap").style.display=v==="employer"?"":"none"});
+["income","adults","kids","w2","down","rate","dwell","cars","carval","miles","mpg","spend","emp","priv","t_a_price","t_b_price","t_a_rent","t_b_rent"].forEach(id=>$(id).addEventListener("input",calc));
+["w2","priv"].forEach(id=>$(id).addEventListener("change",calc));
+document.querySelectorAll('img[data-seal]').forEach(i=>i.src=$("sealImg").src);
+buildTune();calc();
+
+// ---- address inquiry -> Zapier webhook (emails Aaron) ----
+const HOOK="https://hooks.zapier.com/hooks/catch/29276009/CeggoQkfXc6q8JHjL/";
+let qSide="Tennessee";
+$("qSide").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{$("qSide").querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on");qSide=b.dataset.v}));
+$("askForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const msg=$("qMsg"),addr=$("qAddr").value.trim(),ph=$("qPhone").value.trim(),em=$("qEmail").value.trim();
+ if($("qHp").value)return;
+ if(!addr){msg.className="hint err";msg.textContent="Please add the property address.";$("qAddr").focus();return}
+ if(!ph&&!em){msg.className="hint err";msg.textContent="Please leave a phone or an email so Aaron can reach you.";return}
+ const data={address:addr,side:qSide,name:$("qName").value.trim(),phone:ph,email:em,note:$("qNote").value.trim(),
+  fromPlace:$("vpA").textContent,toPlace:$("vpB").textContent,totalA:$("vnA").textContent+"/mo",totalB:$("vnB").textContent+"/mo",page:"CA to TN cost calculator"};
+ $("qBtn").disabled=true;$("qBtn").textContent="Sending…";
+ try{
+  await fetch(HOOK,{method:"POST",mode:"no-cors",body:new URLSearchParams(data)});
+  msg.className="hint ok";msg.textContent="Got it. Aaron will be in touch soon.";
+  $("askForm").reset();$("qBtn").textContent="Sent";
+ }catch(err){
+  const sms=`sms:+16152365108?&body=${encodeURIComponent("Cost calculator question about "+addr+(data.name?" - "+data.name:""))}`;
+  msg.className="hint err";msg.innerHTML=`That didn't go through from here. <a href="${sms}">Text Aaron the address</a> or call or text 615-236-5108.`;
+  $("qBtn").disabled=false;$("qBtn").textContent="Send to Aaron";
+ }
+});
+</script>
+</body>
+</html>
