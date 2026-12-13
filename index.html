@@ -103,6 +103,17 @@ details.tune[open] summary:after{content:"–"}
 .say{font-family:"Source Serif 4",Georgia,serif;font-size:22px;line-height:1.3;font-weight:500;border-top:1px solid #24385C;padding-top:14px}
 .say b{color:#fff;font-weight:700}
 .say .sub{display:block;font-family:"Public Sans",sans-serif;font-size:14px;color:var(--lt);margin-top:6px;font-weight:400}
+/* share */
+.share{margin-top:16px;border-top:1px solid #24385C;padding-top:16px}
+.share .label{margin-bottom:6px}
+.share .sbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:#fff;color:var(--ink);border:0;font:inherit;font-weight:700;font-size:16px;padding:14px 16px;cursor:pointer}
+.share .sbtn svg{width:18px;height:18px;flex:none}
+.share .why{font-size:13px;color:var(--lt);margin-top:8px}
+.share .alt{display:none;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
+.share .alt.on{display:grid}
+.share .alt a,.share .alt button{display:block;text-align:center;font:inherit;font-size:14px;font-weight:600;padding:11px 6px;border:1px solid var(--lt);background:transparent;color:#fff;text-decoration:none;cursor:pointer}
+.toplink{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font:inherit;font-size:14px;font-weight:600;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--red);padding:0 0 1px;cursor:pointer}
+.toplink svg{width:15px;height:15px}
 /* sneaky */
 .sneaky{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
 .sneaky .col{background:var(--white);border:1px solid var(--line);padding:14px 16px}
@@ -168,6 +179,7 @@ footer .lic{font-size:11px;color:var(--steel);letter-spacing:.04em}
   <div class="label">The cost calculator</div>
   <h1>California to Tennessee, every bill side by side.</h1>
   <p class="lede">Pick where you live now and where you're going. Every line below fills in on its own with current tax rates and costs for that city. Change any number to match your life. Nothing you type leaves your phone.</p>
+  <button type="button" class="toplink" data-share><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Share this calculator</button>
  </header>
 
  <section>
@@ -271,6 +283,16 @@ footer .lic{font-size:11px;color:var(--steel);letter-spacing:.04em}
    </div>
    <p class="say" id="say"></p>
    <div class="warn" id="hzWarn" style="display:none"></div>
+   <div class="share">
+    <div class="label">Moving with someone?</div>
+    <button type="button" class="sbtn" data-share><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Send these numbers to them</button>
+    <p class="why" id="shareWhy">Your spouse, your parents, the friend who already moved. Big moves get decided together.</p>
+    <div class="alt" id="shareAlt">
+     <a id="shText" href="#">Text</a>
+     <a id="shMail" href="#">Email</a>
+     <button type="button" id="shCopy">Copy link</button>
+    </div>
+   </div>
   </div>
  </section>
 
@@ -383,6 +405,7 @@ function pmt(p,ratePct,yrs){const r=ratePct/100/12,n=yrs*12;if(p<=0)return 0;if(
 function homeIns(cov,pts){const [a,b]=pts;const slope=(b-a)/450000;return cov>=300000?a+(cov-300000)*slope:Math.max(0,a*cov/300000)}
 
 // ---- state ----
+let LAST={an:"",bn:"",d:0};
 let filing="mfj",mode="own",health="market",fire=null,flood=null;
 const FIRE={fire:{fair:7.0,dic:.40,lab:"Fire zone: FAIR Plan + DIC"},high:{fair:9.25,dic:.40,lab:"High fire zone: FAIR Plan + DIC"}};
 const T={}; // tune values
@@ -502,6 +525,7 @@ function calc(){
  $("vyA").textContent=`${fmt(tA*12)} a year`;$("vyB").textContent=`${fmt(tB*12)} a year`;
  const mx=Math.max(tA,tB,1);$("vbA").style.width=(tA/mx*100)+"%";$("vbB").style.width=(tB/mx*100)+"%";
  const d=tA-tB;
+ LAST={an,bn,d};
  $("say").innerHTML=Math.abs(d)<1?`It's a wash. The two places cost about the same each month.`:
   (d>0?`Life in <b>${bn}</b> runs about <b>${fmt(d)}</b> less a month than <b>${an}</b>.<span class="sub">That's ${fmt(d*12)} a year, or ${fmt(d*60)} over five years.</span>`
       :`Life in <b>${bn}</b> runs about <b>${fmt(-d)}</b> more a month than <b>${an}</b>.<span class="sub">That's ${fmt(-d*12)} a year. Check the lines above to see which ones drive it.</span>`);
@@ -560,6 +584,37 @@ seg("health",v=>{health=v;$("empwrap").style.display=v==="employer"?"":"none"});
 ["w2","priv"].forEach(id=>$(id).addEventListener("change",calc));
 document.querySelectorAll('img[data-seal]').forEach(i=>i.src=$("sealImg").src);
 buildTune();calc();
+
+// ---- share: links go to the calculator's page on 1aaronscott.com (site traffic) ----
+const SHARE_URL="https://1aaronscott.com/ca-vs-tn-cost?utm_source=calculator&utm_medium=share&utm_campaign=ca-vs-tn";
+function shareMsg(){
+ const {an,bn,d}=LAST,tn=bn+", TN";
+ if(d>=1)return `Look at this. Moving from ${an} to ${tn} comes out about ${fmt(d)} less a month (${fmt(d*12)} a year). It counts taxes, insurance, gas, groceries, all of it. Run your own numbers here:`;
+ return `This compares every monthly bill in ${an} and ${tn}, side by side: taxes, insurance, gas, groceries, all of it. Run your own numbers here:`;
+}
+function showAlt(){
+ const m=shareMsg(),full=m+" "+SHARE_URL;
+ $("shText").href="sms:?&body="+encodeURIComponent(full);
+ $("shMail").href="mailto:?subject="+encodeURIComponent("California vs. Tennessee: what it would cost us")+"&body="+encodeURIComponent(full);
+ $("shareAlt").classList.add("on");
+}
+async function doShare(fromTop){
+ if(fromTop){$("shareAlt").scrollIntoView({behavior:"smooth",block:"center"})}
+ const m=shareMsg();
+ if(navigator.share){
+  try{await navigator.share({title:"California vs. Tennessee cost calculator",text:m,url:SHARE_URL});return}
+  catch(e){if(e&&e.name==="AbortError")return}
+ }
+ showAlt();
+}
+document.querySelectorAll("[data-share]").forEach(b=>b.addEventListener("click",()=>doShare(b.classList.contains("toplink"))));
+$("shCopy").addEventListener("click",async()=>{
+ const full=shareMsg()+" "+SHARE_URL;let ok=false;
+ try{await navigator.clipboard.writeText(full);ok=true}catch(e){
+  const t=document.createElement("textarea");t.value=full;t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.select();try{ok=document.execCommand("copy")}catch(_){}t.remove();}
+ $("shCopy").textContent=ok?"Copied ✓":"Copy failed";setTimeout(()=>$("shCopy").textContent="Copy link",2200);
+});
+$("shText").addEventListener("click",()=>showAlt());$("shMail").addEventListener("click",()=>showAlt());
 
 // ---- address inquiry -> Zapier webhook (emails Aaron) ----
 const HOOK="https://hooks.zapier.com/hooks/catch/29276009/CeggoQkfXc6q8JHjL/";
