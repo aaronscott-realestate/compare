@@ -458,7 +458,7 @@ function calc(){
   nA.ptax=`${tv("a","ptax")}% of price`;nB.ptax=`$${tv("b","ptax")} per $100 on 25% of value`;
   B.hins=homeIns(dwell,K.home.tn)/12;nB.hins=`${fmt(dwell)} rebuild coverage`;
   B.flood=flood==="flood"?K.floodTN/12:0;if(flood==="flood"){B.hins+=B.flood;nB.hins+=` + flood ${fmt(K.floodTN)}/yr`}else if(flood===null)nB.hins+=" · flood zone not answered";
-  if(fire!=="fire"&&fire!=="high"){A.hins=homeIns(dwell,K.home.ca)/12;nA.hins=`${fmt(dwell)} rebuild coverage`+(fire===null?" · fire zone not answered":"");A.fair=0}
+  if(fire!=="fire"&&fire!=="high"){A.hins=homeIns(dwell,K.home.ca)/12;nA.hins=`${fmt(dwell)} rebuild coverage`+(fire===null?" · fire zone not answered":"");A.fair=0;A.dic=0}
   else{const f=FIRE[fire],fp=dwell/1000*f.fair,dic=fp*f.dic;A.hins=(fp+dic)/12;A.fair=fp;A.dic=dic;
    nA.hins=`${f.lab}: ${fmt(fp)} + ${fmt(dic)}/yr`;}
   A.mello=tv("a","mello")/12;
@@ -540,7 +540,7 @@ function calc(){
  if(cars>0)sA+=led("Vehicle license fee (0.65% of car value)",fmt(cars*vlf)+"/yr");
  sA+=led(`Sales tax, ${sa}%`,fmt(A.stax)+"/mo");
  if(A.mello>0)sA+=led("Mello-Roos / special assessments",fmt(A.mello*12)+"/yr");
- if(own&&fire!=="none"){sA+=led("FAIR Plan fire policy",fmt(A.fair)+"/yr")+led("Difference-in-conditions policy",fmt(A.dic)+"/yr");
+ if(own&&(fire==="fire"||fire==="high")){sA+=led("FAIR Plan fire policy",fmt(A.fair)+"/yr")+led("Difference-in-conditions policy",fmt(A.dic)+"/yr");
   sA+=`<div class="led note">The FAIR Plan covers fire and smoke only. A second policy picks up theft, water damage and liability, and lenders usually want both. FAIR Plan rates went up an average of 29.1% on Oct. 15, 2026, and earthquake coverage is a third, separate policy.</div>`;}
  else if(own)sA+=`<div class="led note">If the home is in a fire zone, use the fire zone switch under Housing. Many carriers won't write new policies there, and the backup option costs a lot more.</div>`;
  sA+=`<div class="led note">Many cities also charge a utility users tax on your electric, gas and phone bills. It's built into the utility average here.</div>`;
